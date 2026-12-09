@@ -10,38 +10,47 @@ The PDF files of the edition use a copy of this font in which each glyph maps to
 
 ## Preview
 
-Top: lines 17–23 of p. 454, scan at 600 dpi. Bottom: the same lines set in the font at 12 Didot points, with the
-word spaces stretched to the printed measure (from the specimen).
+Lines 17–23 of p. 454: above, the scan at 600 dpi, shown at the size of the print; below, the same lines set in the
+font at 12 Didot points (12.84 pt) on 15.79 pt, with the word spaces stretched to the measure of the print (129.9 mm).
 
 ![The print and the font](img/specimen_print_and_font.png)
 
-Lower case, accented letters and capitals taken from the main text; under each glyph, the number of printed
-instances averaged.
+The glyphs taken from the main text. Under each glyph: the number of printed instances that were averaged.
 
-![Glyphs and number of instances](img/specimen_glyphs.png)
+Lower case and ligatures:
+
+![Lower case](img/glyphs_lowercase.png)
+
+Accented letters and œ:
+
+![Accented letters](img/glyphs_accented.png)
+
+Capitals (the capitals pooled from the four text sizes, B H K N Q R Z, and the derived glyphs are shown in the specimen only):
+
+![Capitals](img/glyphs_capitals.png)
 
 ## How it was made
 
-1. The text layer gives the text and the box of every word.
-2. Words were cut into single sorts (letters, ligatures, marks) where the ink falls into as many groups as the text has sorts. The averages of these cuts served as first templates.
+1. The text layer gave the text and the box of every word.
+2. Words were cut into single sorts (letters, ligatures, marks) where the ink fell into as many groups as the text had sorts. The averages of these cuts served as first templates.
 3. Every expected sort was then located in every word by template matching on the grey values, to a fraction of a pixel. 11,902 of 12,810 words of the main size were accepted (58,952 sorts).
 4. For each sort, up to 2,000 instances were resampled on a common grid (2400 dpi-equivalent), registered and averaged (trimmed mean).
-5. The outline is the half-level contour of the average after correction of the measured blur of the scans (Gaussian, sigma 74 µm; the 300-dpi and 600-dpi pages have the same blur). Calibration on synthetic strokes: widths are right within about 7 % for strokes of 0.1 mm or more.
+5. The outline was taken as the half-level contour of the average after correction of the measured blur of the scans (Gaussian, sigma 74 µm; the 300-dpi and 600-dpi pages have the same blur). Calibration on synthetic strokes: widths are right within about 7 % for strokes of 0.1 mm or more.
 6. Contours were converted to Bézier curves with potrace (Python port).
 
-Words of the scans that hold a given capital, as cut out with the boxes of the text layer (steps 1–3); capitals of the
+Words that contained a given capital, cut out of the scans with the boxes of the text layer (steps 1–3). Capitals of the
 smaller sizes were pooled with them after enlargement:
 
 ![Instances of capitals in the scans](img/instances_capitals.png)
 
-The lower case after averaging (step 4), with the half-level contour (red, step 5) and the baseline (green); n is the
-number of instances, at an intermediate stage (k: 6 instances here, 13 in the font). The averaged w (7 instances)
+The lower case as it was after averaging (step 4), with the half-level contour (red, step 5) and the baseline (green);
+n was the number of instances at that intermediate stage (k: 6 then, 13 in the font). The averaged w (7 instances)
 gave only the offset of the two v that form the w of the font:
 
 ![Averaged lower case](img/averaged_lowercase.png)
 
-Check against the print: the scan (top); the scan and the lines set in the font superposed (middle; red: ink only in
-the scan, cyan: ink only in the font); the font (bottom):
+The font was checked against the print: above, the scan; in the middle, the scan and the same lines set in the font,
+superposed (red: ink only in the scan; cyan: ink only in the font); below, the lines set in the font:
 
 ![Scan, overlay and font](img/scan_overlay_font.jpg)
 
