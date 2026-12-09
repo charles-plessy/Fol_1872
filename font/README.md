@@ -8,6 +8,18 @@ Files: `Fol1872-Regular.otf` (cubic outlines), `Fol1872-Regular.ttf` (same glyph
 
 The PDF files of the edition use a copy of this font in which each glyph maps to one character (copies of the hyphen, dash and quote glyphs; small capitals renamed `a.sc` …), made with `scripts/font/fixfont.py`, so that text selection works in Poppler viewers without ActualText.
 
+## Preview
+
+Top: lines 17–23 of p. 454, scan at 600 dpi. Bottom: the same lines set in the font at 12 Didot points, with the
+word spaces stretched to the printed measure (from the specimen).
+
+![The print and the font](img/specimen_print_and_font.png)
+
+Lower case, accented letters and capitals taken from the main text; under each glyph, the number of printed
+instances averaged.
+
+![Glyphs and number of instances](img/specimen_glyphs.png)
+
 ## How it was made
 
 1. The text layer gives the text and the box of every word.
@@ -16,6 +28,23 @@ The PDF files of the edition use a copy of this font in which each glyph maps to
 4. For each sort, up to 2,000 instances were resampled on a common grid (2400 dpi-equivalent), registered and averaged (trimmed mean).
 5. The outline is the half-level contour of the average after correction of the measured blur of the scans (Gaussian, sigma 74 µm; the 300-dpi and 600-dpi pages have the same blur). Calibration on synthetic strokes: widths are right within about 7 % for strokes of 0.1 mm or more.
 6. Contours were converted to Bézier curves with potrace (Python port).
+
+Words of the scans that hold a given capital, as cut out with the boxes of the text layer (steps 1–3); capitals of the
+smaller sizes were pooled with them after enlargement:
+
+![Instances of capitals in the scans](img/instances_capitals.png)
+
+The lower case after averaging (step 4), with the half-level contour (red, step 5) and the baseline (green); n is the
+number of instances, at an intermediate stage (k: 6 instances here, 13 in the font). The averaged w (7 instances)
+gave only the offset of the two v that form the w of the font:
+
+![Averaged lower case](img/averaged_lowercase.png)
+
+Check against the print: the scan (top); the scan and the lines set in the font superposed (middle; red: ink only in
+the scan, cyan: ink only in the font); the font (bottom):
+
+![Scan, overlay and font](img/scan_overlay_font.jpg)
+
 7. Spacing comes from 47,000 measured distances between neighbouring sorts inside words, and 10,000 across word spaces for sorts that stand at the edges of words. A model with one left and one right side bearing per sort fits them with a residual of 0.2 px at 600 dpi: the type has no pair-specific spacing, so the font has none either (one exception, see Use).
 
 ## Measurements of the print
