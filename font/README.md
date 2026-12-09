@@ -1,8 +1,8 @@
-# Fol 1872 Regular, version 1.0
+# Fol 1872 Regular, version 1.001
 
 Roman text face of the main text size of H. Fol, *Études sur les Appendiculaires du détroit de Messine* (pp. 445–499), rebuilt from the scans in `Fol_1872_FR_OCR.pdf` (version 1.0). "Fol 1872" is a working name.
 
-Version 1.0 is version 0.1 with new version strings. Outlines, metrics and features are the same (compared glyph by glyph). Limits fixed with this version: no italic, no Greek.
+Version 1.001 is version 1.0 with licence and provenance metadata (see Metadata). Version 1.0 is version 0.1 with new version strings. Outlines, metrics and features are the same (compared glyph by glyph). Limits fixed with this version: no italic, no Greek.
 
 Files: `Fol1872-Regular.otf` (cubic outlines), `Fol1872-Regular.ttf` (same glyphs and metrics, outlines converted to quadratic curves within 0.8 unit), a specimen (PDF, attached to the releases), and the Python scripts in `scripts/font/` (they need the page images and the text layer of the OCR version 1.0).
 
@@ -112,9 +112,31 @@ Not in the font: italic, Greek, superior figures and letters, ! [ ] / & % = + «
 - Outlines of rare letters are rougher than those of frequent ones.
 - Side bearings of capitals that were pooled or derived, and left bearings of most capitals, follow letters with the same kind of side (stem, round, diagonal), because capitals nearly always follow a word space, which varies from line to line.
 
+## Licence
+
+CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/): dedicated to the public domain.
+
+## Metadata
+
+Written by `scripts/font/setmeta.py` into both files: copyright notice (none claimed), licence and licence URL (name IDs
+13 and 14), designer field (original type from an unidentified foundry, in use at the Imprimerie Ramboz et Schuchardt,
+Geneva; digital outlines 2026), description with the source, URL of this repository, version, unique identifier,
+OS/2 code page Latin 1. Only Windows name records are kept.
+
+Remaining remarks of Font Bakery (universal profile), left as they are:
+
+- Vertical metrics: `OS/2.sTypoAscender` (740) differs from `hhea.ascent` (920), and `hhea.lineGap` is not 0. The
+  line spacing stored in the font is that of the print (15.79 pt for 12.84 pt); changing these values changes the
+  default line spacing in some applications.
+- Lower case without a capital in the font (ç œ and others; see Not in the font).
+- `smcp` lookups come after `liga`; no ligature caret positions; the TrueType file has no hinting.
+
+The PDF files of the edition embed subsets of a copy made from version 1.0; embedded subsets carry no licence fields.
+
 ## Left open
 
-- Name and licence. The printed source is from 1871–1872. The outlines result from the procedure above. CC0-1.0 or OFL-1.1 would be the usual Free choices.
+- Name. "Fol 1872" is a working name: Fol wrote the text but did not design the type, which was a face bought from a type
+  foundry and was probably used in other prints.
 - Italic. The print uses it for few words: figure numbers, the key on p. 492, reference letters, a few names (about 30 words of three letters or more, about 100 shorter items). Too few instances for an averaged italic alphabet.
 - Greek letters and the missing characters listed above.
 - Fonts for the three smaller sizes.
