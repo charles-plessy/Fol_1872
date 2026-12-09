@@ -21,10 +21,10 @@ def runs_tex(runs):
         out += t
     return out.strip()
 REPO = '/home/claude/fol_1872/'
-NOTE_FILES = {'en': ['README.md', 'text/en/NOTES.md'], 'fr': ['README.md', 'text/fr/NOTES.md', 'text/original/NOTES.md']}
+NOTE_FILES = {'en': ['README.md', 'text/en/README.md'], 'fr': ['README.md', 'text/fr/README.md', 'text/original/README.md']}
 _NOTES = {}
 def note(lang, prefix):
-    """The paragraph of the notes (README.md and the NOTES.md files of the language, Markdown) that starts with prefix, as TeX;
+    """The paragraph of the notes (README.md and the README.md files of the texts of the language, Markdown) that starts with prefix, as TeX;
     an item of a list starts with an em dash, as in the Word documents the notes come from."""
     if lang not in _NOTES:
         sys.path.insert(0, REPO + 'scripts/text'); import mdtext

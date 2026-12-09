@@ -13,7 +13,7 @@ predate the rename keep the old name.
 | `../font/README.md` | The font. |
 | `../scripts/README.md` | The scripts and the order in which they run. |
 
-The text layer (OCR) of the scanned PDF file is described in `text/original/NOTES.md`.
+The text layer (OCR) of the scanned PDF file is described in `text/original/README.md`.
 
 ## Texts and notes
 
@@ -26,7 +26,7 @@ the texts of the PDF files:
 - the French re-typeset takes its words from the text layer of the scanned PDF file and its
   italics, small capitals and bold from `text/fr/Fol_1872_FR.md` (`scripts/typeset_fr/styles.py`);
 - the pages of notes at the end of the PDF files take paragraphs of `README.md` and of the
-  `NOTES.md` files by their first words (`scripts/pdf_assembly/make_v1.py`). They are shorter
+  `README.md` files of `text/` by their first words (`scripts/pdf_assembly/make_v1.py`). They are shorter
   than the notes: they leave out what concerns only the texts as files (footnote system, soft
   hyphens, italics of species names, the corrections made to the French text).
 
@@ -69,9 +69,9 @@ replaced by `scripts/`.
   "ectothelium", "endothélium" / "endothelium" (7 December 2026). The only "-derm" word of the
   English text is "epidermis" for "épiderme". Outside footnote 1, the French text
   (`text/fr/`) still has "ectoderme" and "endoderme" (the correction of 2022, explained in
-  `text/fr/NOTES.md`). This choice is to be discussed with the proofreaders and may change.
+  `text/fr/README.md`). This choice is to be discussed with the proofreaders and may change.
 - Genus and species names follow Fol's publication of 1874: Kowalewskia, haplostoma (see
-  `text/fr/NOTES.md`). The text layer of the scans and `text/original/` keep the printed forms.
+  `text/fr/README.md`). The text layer of the scans and `text/original/` keep the printed forms.
 - "Docteur-médecin" is translated "Doctor of Medicine".
 
 ## Decisions on the PDF files

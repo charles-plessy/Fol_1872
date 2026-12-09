@@ -2,9 +2,9 @@
 
 | Folder | Text | Notes |
 |---|---|---|
-| `original/` | `Fol_1872_original.md`: the French text as printed in 1872, page by page and line by line. | `NOTES.md` |
-| `fr/` | `Fol_1872_FR.md`: the French text with the corrections of this edition (spelling, abbreviations, measurements, names). | `NOTES.md` |
-| `en/` | `Fol_1872_EN.md`: the English translation, made from `fr/`. | `NOTES.md` |
+| `original/` | `Fol_1872_original.md`: the French text as printed in 1872, page by page and line by line. | `README.md` |
+| `fr/` | `Fol_1872_FR.md`: the French text with the corrections of this edition (spelling, abbreviations, measurements, names). | `README.md` |
+| `en/` | `Fol_1872_EN.md`: the English translation, made from `fr/`. | `README.md` |
 
 Notes common to all texts (provenance of the copy, licence) are in `../README.md`.
 
@@ -30,8 +30,8 @@ The texts of `fr/` and of the translations use [Pandoc Markdown](https://pandoc.
 1. Make a folder named by the language code (ISO 639-1), for instance `de/`.
 2. Translate `fr/Fol_1872_FR.md` into `de/Fol_1872_DE.md`, paragraph by paragraph, keeping the same paragraphs, footnotes
    and markup, so that the paragraphs of the two files correspond one to one as far as possible.
-3. Write `de/NOTES.md`: who translated, from which text and when, and the choices of the translation (terms, spelling,
-   names). The notes of `en/NOTES.md` can serve as a model.
+3. Write `de/README.md`: who translated, from which text and when, and the choices of the translation (terms, spelling,
+   names). The notes of `en/README.md` can serve as a model.
 4. Add the folder to the table above.
 
 The typesetting of a translation in the manner of the print (as `scripts/typeset_en/` does for English) needs its own

@@ -2,7 +2,7 @@
 
 These notes were written at the head of the Word document Fol\_1872\_FR.docx (2022, completed in November 2026). On 9 December 2026 the text was converted to Markdown (`Fol_1872_FR.md`) and the notes moved here; in them, “this document” means that text. The Word documents are kept in the Git history.
 
-The provenance of the copy and of the transcription is described in “About this document” in `../../README.md`. The text as printed, page by page, is in `../original/`; the conventions of its transcription are described in `../original/NOTES.md`.
+The provenance of the copy and of the transcription is described in “About this document” in `../../README.md`. The text as printed, page by page, is in `../original/`; the conventions of its transcription are described in `../original/README.md`.
 
 ## About the corrections for OCR (2022)
 

@@ -1,5 +1,5 @@
 <!-- H. Fol (1872), Études sur les Appendiculaires du détroit de Messine, Mém. Soc. phys. hist. nat. Genève 21(2): 445-499.
-     Text as printed, page by page and line by line; see NOTES.md. Made by scripts/text/original_md.py. -->
+     Text as printed, page by page and line by line; notes in README.md of this folder. Made by scripts/text/original_md.py. -->
 
 <!-- page 445: (no running head) -->
 

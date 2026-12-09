@@ -1,4 +1,4 @@
-<!-- French text of H. Fol (1872), with the corrections described in NOTES.md. Markdown conventions: ../README.md -->
+<!-- French text of H. Fol (1872), with the corrections described in README.md of this folder. Markdown conventions: ../README.md -->
 
 Mémoires de la Société de physique et d’histoire naturelle de Genève. 1872;21(1–2):445–99.
 

@@ -1,4 +1,4 @@
-<!-- English translation of H. Fol (1872); see NOTES.md. Markdown conventions: ../README.md -->
+<!-- English translation of H. Fol (1872); notes in README.md of this folder; Markdown conventions: ../README.md -->
 
 Mémoires de la Société de physique et d’histoire naturelle de Genève. 1872;21(1–2):445–99.
 

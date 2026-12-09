@@ -5,7 +5,7 @@ Input: the layout data of the French re-typeset (scripts/typeset_fr/, file layou
 character as found in the print (r roman, i italic, b bold slab serif, B bold italic, s/S small capitals, g Greek, x other sign,
 u superior). The words are those of the text layer of Fol_1872_FR_OCR.pdf (November 2026).
 
-Output conventions (see text/original/NOTES.md):
+Output conventions (see text/original/README.md):
 - each page starts with a comment giving its number and its running head; the signature line is a comment too;
 - each printed line is one line of the file; a line indented relative to the line above starts a paragraph; a paragraph that runs
   over a page break is split there; centred lines, lines with leaders and rows of the key of p. 492 are paragraphs of their own;
@@ -96,7 +96,7 @@ def page_md(P):
 
 
 HEADER = '''<!-- H. Fol (1872), Études sur les Appendiculaires du détroit de Messine, Mém. Soc. phys. hist. nat. Genève 21(2): 445-499.
-     Text as printed, page by page and line by line; see NOTES.md. Made by scripts/text/original_md.py. -->
+     Text as printed, page by page and line by line; see README.md. Made by scripts/text/original_md.py. -->
 
 '''
 
