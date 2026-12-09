@@ -25,8 +25,8 @@ The texts of `fr/` and of the translations use [Pandoc Markdown](https://pandoc.
 
 `scripts/text/mdtext.py` reads these files into paragraphs of styled runs for the typesetting scripts
 (`python3 scripts/text/mdtext.py check text/en/Fol_1872_EN.md`). Pandoc converts them to other formats, for instance
-`pandoc -f markdown-smart --resource-path=text/en text/en/Fol_1872_EN.md -o Fol_1872_EN.docx` (Pandoc converts
-the SVG figures to PNG for Word only if `rsvg-convert` is installed).
+`pandoc -f markdown-smart --resource-path=text/en text/en/Fol_1872_EN.md -o Fol_1872_EN.docx` (the Word file
+embeds the SVG figures).
 
 ## Adding a translation
 
