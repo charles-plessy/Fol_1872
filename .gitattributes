@@ -1,0 +1,9 @@
+# Word documents: compared as text through pandoc (see README.md)
+*.docx diff=pandoc
+# Binary formats
+*.pdf  binary
+*.otf  binary
+*.ttf  binary
+*.tif  binary
+*.jpg  binary
+*.png  binary

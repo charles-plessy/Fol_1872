@@ -1,0 +1,14 @@
+# Built files: attached to releases, not committed
+*.pdf
+build/
+# TeX by-products
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+# Word lock files
+~$*.docx
+.~lock.*#
+# Python
+__pycache__/
