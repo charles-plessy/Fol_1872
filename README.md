@@ -15,32 +15,39 @@ Work in progress.
 
 | Path | Content |
 |---|---|
-| `Fol_1872_FR.rtf` | French text: the OCR layer of the scans, copied and corrected, with head notes on provenance and corrections (2022). |
-| `Fol_1872_FR.docx` | The same text in Word format, with footnotes. |
-| `Fol_1872_EN.docx` | English translation. |
+| `text/original/` | The French text as printed in 1872, page by page and line by line (`Fol_1872_original.md`), and its notes. |
+| `text/fr/` | The French text with the corrections of this edition (`Fol_1872_FR.md`), and its notes. |
+| `text/en/` | The English translation (`Fol_1872_EN.md`), and its notes. |
 | `font/` | *OikoFol Regular* (CC0), the typeface of the print. |
 | `figures/` | Inset figures, ornaments, braces and rule as SVG. |
 | `scripts/` | The scripts that build the PDF files, the font, the figures and the plates. |
 | `docs/` | Notes on the method and on decisions. |
 
-The Word documents are the sources of the texts of the PDF files. Their first commit holds
-them as made in 2022; later commits hold the revision of 2026, so that `git log -p` shows it.
+The texts are Markdown files; `text/README.md` gives their conventions and the way to add a
+translation. Until 9 December 2026 the texts were Word documents (`Fol_1872_FR.docx`,
+`Fol_1872_EN.docx`) and an RTF file (`Fol_1872_FR.rtf`, 2022); the Git history keeps them.
 
 Built files (PDF files, SVG files of the plates, cleaned images of the plates) are not
 committed: they are attached to the releases.
+
+## About this document (2022)
+
+The manuscript from which this text was extracted was published in 1872 and its author died in 1892.
+To the best of my knowledge, it has entered the public domain in all countries of the World.
+I acquired a copy from an antique manuscript seller in Switzerland for about 50 euros.
+I made it scan and rebind by Nansei Co., Ltd. (www.nansei-m.co.jp) in Naha, Okinawa, Japan.
+The optical character recognition did not give a perfect result.
+I pasted it in a text file and corrected it in the purpose of providing a replacement.
+Then, I copied the file and edited it further for the use in other formats and for translation.
+I dedicate this work to the public domain using the Creative Commons Zero license.
+
+Charles Plessy, December 2022.
 
 ## Sources
 
 The scans of the copy used for this edition (600-dpi TIFF files of the pages with figures
 and of the plates, 300-dpi JPEG files of the other pages) are on Zenodo:
 [10.5281/zenodo.24912251](https://doi.org/10.5281/zenodo.24912251).
-
-## Comparing Word documents
-
-`.gitattributes` assigns the `pandoc` diff driver to `.docx` files. To see their changes as
-text, install [pandoc](https://pandoc.org) and run once in your clone:
-
-    git config diff.pandoc.textconv "pandoc --to=plain --wrap=none"
 
 ## Licence
 

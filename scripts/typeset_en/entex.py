@@ -1,5 +1,5 @@
 """English edition of H. Fol 1872 (pp. 445-499), typeset with XeLaTeX in the style of the print.
-Input: the corrected English text (work/en_final.json, paragraphs with character formats), the pairing of its paragraphs with those of the French Word
+Input: the corrected English text (work/en_md.json, made from text/en/Fol_1872_EN.md; paragraphs with character formats), the pairing of its paragraphs with those of the French Word
 document and their place in the print (work/pairs.json, work/frmap.pkl, the layout of the French re-typeset), the figures cut from the scans.
 Output: fol_en.tex.  Lengths are in bp; the em of the main text is 12 Didot points = 12.79 bp."""
 import json, pickle, re, sys, collections
@@ -10,7 +10,7 @@ NB = ' '; OBJ = '￼'; ENL = '\ufffb'                 # marker: the page takes 
 OPT = dict(italic_names=False,                                  # Latin names upright as in the print (True: italic as in the Word document)
            source_line=True)                                   # the reference of the memoir in small type above the title
 # ----------------------------------------------------------------------------------------------------------------------------- text
-en = json.load(open(D + 'work/en_final.json'))
+en = json.load(open(D + 'work/en_md.json'))                   # from text/en/Fol_1872_EN.md by scripts/typeset_en/text_md.py
 E = {k: p for k, p in zip(en['order'], en['paras']) if not p.get('deleted')}
 FN = {k: [p for p in v if ''.join(r['t'] for r in p['runs']).strip()] for k, v in en['footnotes'].items()}
 pairs = json.load(open(D + 'work/pairs.json')); FR_OF = {}

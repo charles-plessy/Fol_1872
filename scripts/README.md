@@ -17,7 +17,8 @@ Standard, Playfair Display, Besley, GFS Porson, GFS Didot.
 | `ocr_layer/` | `pilot/`, `batch/`, `batch2/`, `fig/`, `plates/`, `final/` | Text layer of the scanned PDF file `Fol_1872_FR_OCR.pdf`. |
 | `font/` | `font/`, `font_sel/` | OikoFol Regular, called Fol 1872 Regular in the scripts that built it (see `font/README.md` at the top of the repository). |
 | `typeset_fr/` | `repro/` | French re-typeset, line for line; `run_all.sh` gives the order. |
-| `text_en/` | `en/work/` | Corrections of the English translation; Word documents. |
+| `text/` | – | Markdown texts: reading them (`mdtext.py`) and making `text/original/` (`original_md.py`). |
+| `text_en/` | `en/work/` | The revision of 2026 of the English Word document (a record: the text is now `text/en/`). |
 | `typeset_en/` | `en/tex/` | English typesetting. |
 | `figures/` | `svg/` | Tracing of the inset figures; HF monogram of the draughtsman. |
 | `plates/` | `plate/` | Tracing and cleaning of the plates; stain test. |
@@ -43,6 +44,10 @@ See `run_all.sh` and `docs/typeset_fr.md`. `get_standins.py` fetches the stand-i
 
 ## English text (`text_en/`)
 
+These scripts made the revision of 2026 on the Word documents, before the texts became Markdown
+(9 December 2026); later changes are made in `text/en/Fol_1872_EN.md` directly.
+
+
 1. `parse_docx.py`: a Word document as paragraphs of styled runs (`en.json`, `fr.json`).
 2. `align.py`, `pairs.py`: English and French paragraphs paired (`pairs.json`).
 3. `edits_00.py` … `edits_15.py`: the corrections, each as (paragraph, old text, new text),
@@ -54,6 +59,9 @@ See `run_all.sh` and `docs/typeset_fr.md`. `get_standins.py` fetches the stand-i
 6. `mkdiff.py` (with `diffs.py`): `Fol_1872_EN_differences.txt`.
 
 ## English typesetting (`typeset_en/`)
+
+0. `text_md.py work/en_md.json`: the text of `text/en/Fol_1872_EN.md` with the keys of its paragraphs
+   (`keys.json`), as `entex.py` reads it.
 
 1. `mkfmt.sh`: private XeLaTeX format with the British English hyphenation patterns of
    hyph-utf8 (downloaded).

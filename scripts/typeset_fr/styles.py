@@ -1,8 +1,9 @@
-"""Character formatting of the Word document (italic, small capitals, bold, superscript) carried over to the words of the text layer.
+"""Character formatting of the French text (text/fr/Fol_1872_FR.md; until 9 December 2026 the Word document Fol_1872_FR.docx)
+(italic, small capitals, bold, superscript) carried over to the words of the text layer.
 The two token sequences are matched in order; footnotes stand elsewhere in the Word document and are matched in a second round."""
-import re, json, zipfile, difflib, collections, unicodedata, pickle
+import sys, re, json, zipfile, difflib, collections, unicodedata, pickle
 import xml.etree.ElementTree as ET
-DOCX = '/mnt/user-data/outputs/Fol_1872_FR.docx'; LAYER = '/home/claude/fig/v3_b7.json'
+MD = '/home/claude/fol_1872/text/fr/Fol_1872_FR.md'; LAYER = '/home/claude/fig/v3_b7.json'
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 def on(rpr, tag):
     if rpr is None: return False
@@ -42,7 +43,25 @@ def tokens_of(chars):
     return out
 def key(t):
     t = unicodedata.normalize('NFKD', t).lower(); return ''.join(c for c in t if c.isalnum())
+def md_stream():
+    """The same token stream as docx_stream, from the Markdown text: body paragraphs, then the footnotes."""
+    sys.path.insert(0, '/home/claude/fol_1872/scripts/text'); import mdtext
+    d = mdtext.read_md(MD); S = []
+    def chars(p):
+        out = []
+        for r in p['runs']:
+            if 'fn' in r: continue
+            fl = ''.join(c for c, k in (('i', 'i'), ('s', 'sc'), ('b', 'b')) if r.get(k)) + ('u' if r.get('sup') else '')
+            out += [(c, fl) for c in r['t']]
+        return out
+    for pi, p in enumerate(d['paras']):
+        for tk in tokens_of(chars(p)): S.append(dict(text=''.join(c for c, f in tk), fl=[f for c, f in tk], para=pi, kind='body'))
+    for n in sorted(d['footnotes'], key=int):
+        for p in d['footnotes'][n]:
+            for tk in tokens_of(chars(p)): S.append(dict(text=''.join(c for c, f in tk), fl=[f for c, f in tk], para=-1, kind='fn'))
+    return S
 def docx_stream():
+    """Token stream of the Word document (used until 9 December 2026; DOCX must then be set)."""
     z = zipfile.ZipFile(DOCX); body = ET.fromstring(z.read('word/document.xml')).find(W + 'body'); S = []
     for pi, p in enumerate(body.iter(W + 'p')):
         for tk in tokens_of(para_chars(p)):
@@ -80,7 +99,7 @@ def spread(flags_tok, tok_text, word_text, frac0, frac1):
         else: nxt = out[i]
     return out
 def run():
-    D = docx_stream(); Lw = layer_stream(); print('docx tokens', len(D), 'layer words', len(Lw))
+    D = md_stream(); Lw = layer_stream(); print('text tokens', len(D), 'layer words', len(Lw))
     # layer words that are the halves of one hyphenated word carry the same W: one entry per W occurrence
     ent = []; i = 0
     while i < len(Lw):

@@ -1,7 +1,7 @@
 """mknotes.py: pages of notes to append to the PDF files: a section on the PDF file itself, then the notes at the head of the
 Word document from which its text comes (paragraphs with their italics and superscripts). Set in GFS Didot (OFL) with XeLaTeX.
 appendnotes() adds the pages at the end of a PDF file, with a bookmark."""
-import json, subprocess, os, re, pikepdf
+import sys, json, subprocess, os, re, pikepdf
 H = '/home/claude/notes/'
 def esc(s):
     s = s.replace('\\', r'\textbackslash{}')
@@ -20,6 +20,19 @@ def runs_tex(runs):
         if r.get('b'): t = r'\textbf{%s}' % t
         out += t
     return out.strip()
+REPO = '/home/claude/fol_1872/'
+NOTE_FILES = {'en': ['README.md', 'text/en/NOTES.md'], 'fr': ['README.md', 'text/fr/NOTES.md', 'text/original/NOTES.md']}
+_NOTES = {}
+def note(lang, prefix):
+    """The paragraph of the notes (README.md and the NOTES.md files of the language, Markdown) that starts with prefix, as TeX;
+    an item of a list starts with an em dash, as in the Word documents the notes come from."""
+    if lang not in _NOTES:
+        sys.path.insert(0, REPO + 'scripts/text'); import mdtext
+        _NOTES[lang] = [p for f in NOTE_FILES[lang] for p in mdtext.read_md(REPO + f, lenient=True)['paras']]
+    hits = [p for p in _NOTES[lang] if ''.join(r.get('t', '') for r in p['runs']).startswith(prefix)]
+    assert len(hits) == 1, (lang, prefix, len(hits))
+    t = runs_tex(hits[0]['runs'])
+    return '— ' + t if hits[0]['kind'] == 'item' else t
 def doc_paras(path, skip_sections=()):
     """Paragraphs of the notes at the head of a parsed Word document, up to the reference of the memoir: [('head'|'item'|'par', tex)]."""
     P = json.load(open(path))['paras']; out = []; skipping = False

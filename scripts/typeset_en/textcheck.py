@@ -1,13 +1,13 @@
-"""Text of the PDF against the corrected English text (work/en_final.json).
+"""Text of the PDF against the corrected English text (work/en_md.json, from text/en/Fol_1872_EN.md).
 Both are reduced to words (case folded, NFKC, automatic line-end hyphens removed); the words of the main text must come in the same order;
 the words left over on each side are listed: on the PDF side running heads, page numbers, footnote figures and leader dots are expected."""
 import json, re, subprocess, sys, unicodedata, collections, difflib
 D = '/home/claude/en/'
 pdf = sys.argv[1] if len(sys.argv) > 1 else D + 'tex/fol_en.pdf'
-en = json.load(open(D + 'work/en_final.json'))
+en = json.load(open(D + 'work/en_md.json'))
 E = {k: p for k, p in zip(en['order'], en['paras']) if not p.get('deleted')}
 def idx(k): return int(re.sub(r'\D', '', k))
-def txt(p): return ''.join(r['t'] for r in p['runs'])
+def txt(p): return ''.join(r.get('t', '') for r in p['runs'])
 def norm(t): return unicodedata.normalize('NFKC', t).casefold().replace(' ', ' ')
 main = []; moved = []
 for k, p in E.items():

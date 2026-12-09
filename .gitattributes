@@ -1,5 +1,3 @@
-# Word documents: compared as text through pandoc (see README.md)
-*.docx diff=pandoc
 # Binary formats
 *.pdf  binary
 *.otf  binary

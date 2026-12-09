@@ -13,24 +13,36 @@ predate the rename keep the old name.
 | `../font/README.md` | The font. |
 | `../scripts/README.md` | The scripts and the order in which they run. |
 
-The text layer (OCR) of the scanned PDF file is described in the head notes of
-`Fol_1872_FR.docx` ("About the text layer (OCR) of the PDF file").
+The text layer (OCR) of the scanned PDF file is described in `text/original/NOTES.md`.
 
-## The Word documents
+## Texts and notes
 
-`Fol_1872_FR.docx` and `Fol_1872_EN.docx` are the sources of the texts of the PDF files. Their
-head notes (provenance, corrections for OCR, extra corrections, revision of 2026) are for the
-readers of the Word documents. The notes appended to the PDF files are shorter: they leave out
-what concerns only the Word documents (MS-Word footnotes, soft hyphens, italics of species
-names, the corrections made to the French Word document).
+The texts are Markdown files in `text/` (conventions in `text/README.md`); they are the sources of
+the texts of the PDF files:
 
-The English typesetting reads the text of `Fol_1872_EN.docx` through the scripts in
-`scripts/text_en/` (paragraphs of styled runs), without its head notes, and stops before the
-last 44 paragraphs (the lines engraved on the plates).
+- the English typesetting reads `text/en/Fol_1872_EN.md` through `scripts/typeset_en/text_md.py`,
+  which gives each paragraph its key (`keys.json`), and stops before the last 44 paragraphs (the
+  lines engraved on the plates);
+- the French re-typeset takes its words from the text layer of the scanned PDF file and its
+  italics, small capitals and bold from `text/fr/Fol_1872_FR.md` (`scripts/typeset_fr/styles.py`);
+- the pages of notes at the end of the PDF files take paragraphs of `README.md` and of the
+  `NOTES.md` files by their first words (`scripts/pdf_assembly/make_v1.py`). They are shorter
+  than the notes: they leave out what concerns only the texts as files (footnote system, soft
+  hyphens, italics of species names, the corrections made to the French text).
 
-Two companion files are made by `scripts/text_en/` and attached to the releases:
+Until 9 December 2026 the texts and their notes were the Word documents `Fol_1872_FR.docx` and
+`Fol_1872_EN.docx` (and the RTF file `Fol_1872_FR.rtf` of 2022), kept in the Git history. The
+conversion kept every paragraph, footnote and format (checked by reading the Markdown back and
+comparing it with the Word documents run by run), except double spaces, which became single;
+the typesetting gives the same TeX source and the same styles as from the Word documents. The
+notes pages of the French PDF files now give the paragraph “About this document” in the version
+of the English document (“The manuscript …, for the use in other formats and for translation”).
+
+`scripts/text_en/` holds the scripts that made the revision of 2026 of the English Word
+document; they work on Word documents and are kept as a record. Their companion files,
 `Fol_1872_EN_tracked.docx` (the revision of 2026 as tracked changes on the translation of 2022)
-and `Fol_1872_EN_differences.txt` (the same, as text).
+and `Fol_1872_EN_differences.txt`, are attached to the releases; `git log -p text/en` shows
+later changes.
 
 ## PDF files
 
@@ -55,11 +67,11 @@ replaced by `scripts/`.
 
 - Fol's own terms are kept as printed, in French and in English: "ectothélium" /
   "ectothelium", "endothélium" / "endothelium" (7 December 2026). The only "-derm" word of the
-  English text is "epidermis" for "épiderme". Outside footnote 1, the French Word document
-  still has "ectoderme" and "endoderme" (the correction of 2022, explained in its head
-  note). This choice is to be discussed with the proofreaders and may change.
-- Genus and species names follow Fol's publication of 1874: Kowalewskia, haplostoma (see the
-  head notes of the Word documents). The text layer of the scans keeps the printed forms.
+  English text is "epidermis" for "épiderme". Outside footnote 1, the French text
+  (`text/fr/`) still has "ectoderme" and "endoderme" (the correction of 2022, explained in
+  `text/fr/NOTES.md`). This choice is to be discussed with the proofreaders and may change.
+- Genus and species names follow Fol's publication of 1874: Kowalewskia, haplostoma (see
+  `text/fr/NOTES.md`). The text layer of the scans and `text/original/` keep the printed forms.
 - "Docteur-médecin" is translated "Doctor of Medicine".
 
 ## Decisions on the PDF files
