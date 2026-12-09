@@ -1,0 +1,144 @@
+{
+ "p06_f0": {
+  "score": 0.496,
+  "scale": 1.0,
+  "x": 1456,
+  "y": 1800,
+  "w": 1035,
+  "h": 1642
+ },
+ "p06_f1": {
+  "score": 0.513,
+  "scale": 1.0,
+  "x": 2586,
+  "y": 1854,
+  "w": 969,
+  "h": 1589
+ },
+ "p06_f2": {
+  "scan": "/mnt/user-data/uploads/20220907-0006.tif",
+  "score": 0.715,
+  "scale": 1.0,
+  "x": 1468,
+  "y": 3978,
+  "w": 1141,
+  "h": 1058
+ },
+ "p08_f0": {
+  "scan": "/mnt/user-data/uploads/20220907-0008.tif",
+  "score": 0.734,
+  "scale": 1.0,
+  "x": 3100,
+  "y": 3262,
+  "w": 1239,
+  "h": 1792
+ },
+ "p10_f0": {
+  "scan": "/mnt/user-data/uploads/20220907-0010.tif",
+  "score": 0.644,
+  "scale": 1.0,
+  "x": 2628,
+  "y": 1450,
+  "w": 1888,
+  "h": 1450
+ },
+ "p15_f0": {
+  "scan": "/mnt/user-data/uploads/20220907-0015.tif",
+  "score": 0.972,
+  "scale": 0.995,
+  "x": 1064,
+  "y": 2996,
+  "w": 605,
+  "h": 346
+ },
+ "p47_f0": {
+  "scan": "/mnt/user-data/uploads/20220907-0047.tif",
+  "score": 0.825,
+  "scale": 1.0,
+  "x": 1066,
+  "y": 1408,
+  "w": 918,
+  "h": 1576
+ },
+ "p23_f0": {
+  "scan": "/mnt/user-data/uploads/20220907-0023.tif",
+  "score": 0.826,
+  "scale": 1.0,
+  "x": 972,
+  "y": 1394,
+  "w": 1248,
+  "h": 1626
+ },
+ "p23_f1": {
+  "scan": "/mnt/user-data/uploads/20220907-0023.tif",
+  "score": 0.865,
+  "scale": 1.0,
+  "x": 1000,
+  "y": 4500,
+  "w": 1253,
+  "h": 748
+ },
+ "p24_f0": {
+  "scan": "/home/claude/svg/scan/20220907-0024_600dpi.png",
+  "score": 0.851,
+  "scale": 0.995,
+  "x": 4170,
+  "y": 1886,
+  "w": 368,
+  "h": 605
+ },
+ "p01_f0": {
+  "scan": "/home/claude/svg/scan/pdfpage1_600dpi.png",
+  "score": 0.992,
+  "scale": 1.0,
+  "x": 1840,
+  "y": 2560,
+  "w": 1380,
+  "h": 68
+ },
+ "p53_f0": {
+  "scan": "/home/claude/svg/scan/pdfpage53_600dpi.png",
+  "score": 0.998,
+  "scale": 1.0,
+  "x": 2212,
+  "y": 5400,
+  "w": 580,
+  "h": 38
+ },
+ "p55_f0": {
+  "scan": "/home/claude/svg/scan/pdfpage55_600dpi.png",
+  "score": 0.996,
+  "scale": 1.0,
+  "x": 1942,
+  "y": 3972,
+  "w": 988,
+  "h": 62
+ },
+ "p48_f0": {
+  "scan": "/home/claude/svg/scan/pdfpage48_600dpi.png",
+  "score": 0.996,
+  "scale": 1.0,
+  "x": 3166,
+  "y": 2876,
+  "w": 40,
+  "h": 730
+ },
+ "p48_f1": {
+  "scan": "/home/claude/svg/scan/pdfpage48_600dpi.png",
+  "score": 0.997,
+  "scale": 1.0,
+  "x": 2274,
+  "y": 2904,
+  "w": 50,
+  "h": 1282
+ },
+ "p48_f2": {
+  "scan": "/home/claude/svg/scan/pdfpage48_600dpi.png",
+  "score": 0.996,
+  "scale": 1.0,
+  "x": 3166,
+  "y": 3702,
+  "w": 50,
+  "h": 478
+ }
+}

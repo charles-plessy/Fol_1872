@@ -1,0 +1,120 @@
+% Macros of the English edition of Fol 1872 (XeLaTeX). Lengths in bp; the em of the main text is 12 Didot points = 12.79 bp.
+\makeatletter
+% --- type sizes of the print: 12, 10, 9.5, 8 and 7 Didot points on their measured line pitches ---
+\newcommand\szXII{\fontsize{12.79bp}{15.79bp}\selectfont}
+\newcommand\szX{\fontsize{10.649bp}{13.88bp}\selectfont}
+\newcommand\szIX{\fontsize{10.147bp}{12.68bp}\selectfont}
+\newcommand\szVIII{\fontsize{8.688bp}{10.62bp}\selectfont}
+\newcommand\szVII{\fontsize{7.57bp}{9.6bp}\selectfont}
+\newcommand\tsp{\kern 0.095em\relax}                         % white before ; : ? ! as in the print, where it is about 0.125 em; kept under 0.1 em,
+                                                             % the gap from which PDF readers (Poppler, PDF.js) put a space into the extracted text
+\newcommand\asp{\kern 0.08em\relax}                          % white after ; :
+\newcommand\supr[1]{\raisebox{0.36em}{\scalebox{0.62}{#1}}}  % superior figure (the font has none)
+\newcommand\hy{‐\penalty\exhyphenpenalty\hskip 0pt\relax}    % hyphen of a compound word: a line may end after it
+\newcommand\ldr{\hskip 0.25em\leaders\hbox to 0.47em{\hss.\hss}\hfill\hskip 0.25em\relax}
+\newcommand\display[2]{{\fol\fontsize{#1}{#1}\selectfont #2}}
+% --- page: running heads in small capitals, page number at the outer edge; first page with the signature line of the print ---
+\def\ps@fol{\let\@mkboth\@gobbletwo
+  \def\@evenhead{\fol\szXII\rlap{\thepage}\hfil{\folcc STUDIES ON THE}\hfil}%
+  \def\@oddhead{\fol\szXII\hfil{\folcc APPENDICULARIANS.}\hfil\llap{\thepage}}%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@first{\let\@mkboth\@gobbletwo\def\@oddhead{\hfil{\fol\szVIII\sourceline}\hfil}\let\@evenhead\@oddhead
+  \def\@oddfoot{\fol\szX\kern 35bp{\folcc TOME\hskip0.25em\ XXI,\hskip0.25em\ 2}\raisebox{0.22em}{\scalebox{0.62}{\folcc ND}}{\folcc\hskip0.25em\ PART.}\hfil}\let\@evenfoot\@oddfoot}
+\def\sourceline{}
+% --- paragraphs ---
+\parindent=12.79bp \topskip=12bp \maxdepth=6bp \@maxdepth=6bp \parskip=0pt plus 1.2bp \lineskiplimit=-\maxdimen \lineskip=0pt
+\frenchspacing \sfcode`\.=1500 \sfcode`\?=1500 \sfcode`\!=1500 \sfcode`\:=1250 \sfcode`\;=1250
+\tolerance=600 \emergencystretch=0.6em \hyphenpenalty=30 \exhyphenpenalty=30 \doublehyphendemerits=3000 \finalhyphendemerits=3000
+\clubpenalty=0 \widowpenalty=0 \interlinepenalty=0 \flushbottom
+{\fontsize{12.79bp}{15.79bp}\selectfont\global\textheight=\dimexpr\topskip+31\baselineskip\relax} % exactly 32 lines of the main text
+ % pages are filled; no penalty that would end a page early
+% position of the first line of a paragraph, written to the .aux file: page, distance from the bottom of the page in sp (as set, with any
+% stretch of the page), and the natural height of the page before the paragraph with the height it may reach (\pagetotal, \pagegoal). Used by auto.py.
+\newcommand\parpos[6]{}
+\gdef\pgtot{0pt}\gdef\pggoal{0pt}\gdef\pgdp{0pt}
+\newcommand\pos[1]{\leavevmode\pdfsavepos\protected@write\@auxout{}{\string\parpos{#1}{\thepage}{\noexpand\the\noexpand\pdflastypos}{\pgtot}{\pggoal}{\pgdp}}}
+% end of a paragraph (page and position of its last line), written to the .aux file: auto.py finds the pages that begin with the last line
+% of a paragraph; the print has none
+\newcommand\parend[3]{}
+\newcommand\epos[1]{\pdfsavepos\protected@write\@auxout{}{\string\parend{#1}{\thepage}{\noexpand\the\noexpand\pdflastypos}}}
+% --- queue of line shapes: \sh{indent}{length}{penalty after the line}{figure number or 0} ---
+\newcount\shq \gdef\shapequeue{} \newtoks\shtoks \let\sh\relax
+\def\shapeapply{\ifnum\shq>0 \shtoks{}\def\sh##1##2##3##4{\shtoks\expandafter{\the\shtoks\space ##1 ##2}}\shapequeue
+  \edef\sh@x{\parshape=\the\numexpr\shq+1\relax\the\shtoks\space 0pt \the\hsize\relax}\sh@x\fi}
+\def\addfull#1{\count@=#1\relax\loop\ifnum\count@>0 \xdef\shapequeue{\shapequeue\sh{0pt}{\the\hsize}{0}{0}}\global\advance\shq 1 \advance\count@-1 \repeat}
+% #1 lines, #2 indent, #3 length, #4 figure number: no page break inside the region
+\def\addcut#1#2#3#4{\count@=#1\relax\def\cut@f{#4}\loop\ifnum\count@>0
+  \xdef\shapequeue{\shapequeue\sh{#2}{#3}{\ifnum\count@>1 10000\else 0\fi}{\cut@f}}\def\cut@f{0}\global\advance\shq 1 \advance\count@-1 \repeat}
+\def\pophead\sh#1#2#3#4#5\endq{\gdef\shapequeue{#5}\global\advance\shq-1 \def\curind{#1}\def\curpen{#3}\def\curfig{#4}}
+% --- a paragraph set line by line, so that a figure can be attached to the line where its region begins ---
+\newbox\rawbox \newbox\onebox \newbox\theline \newcount\lnum \newcount\lcount \newdimen\savedpd
+\long\def\linedpar#1{\par\setbox\rawbox\vbox{\shapeapply #1\par\global\lcount=\prevgraf}\global\lnum=0
+  \begingroup\vbadness=\@M\vfuzz=\maxdimen\splittopskip=0pt\splitmaxdepth=\maxdimen
+  \loop\unless\ifvoid\rawbox
+    \setbox\onebox\vsplit\rawbox to \baselineskip
+    \setbox\onebox\vbox{\unvbox\onebox\unskip\unpenalty\unskip\global\setbox\theline\lastbox}%
+    \global\advance\lnum 1 \emitline
+  \repeat\endgroup}
+\def\emitline{\ifnum\shq>0 \expandafter\pophead\shapequeue\endq\else\def\curind{0pt}\def\curpen{0}\def\curfig{0}\fi
+  \moveright\curind\box\theline   % the indent of a shaped line is a shift of its box, lost when the box is taken out of the list
+  \ifnum\curfig>0 \nobreak\savedpd=\prevdepth\nointerlineskip\vbox to 0pt{\kern-\savedpd\csname fig@\curfig\endcsname\vss}\prevdepth=\savedpd\fi
+  \ifnum\curpen>0 \penalty\curpen\else\ifnum\lnum<\lcount
+    \ifnum\lnum=1 \penalty\clubpenalty\else\ifnum\lnum=\numexpr\lcount-1\relax\penalty\widowpenalty\else\penalty\interlinepenalty\fi\fi\fi\fi}
+% blank lines for what is left of a region when the text ends before it
+\def\flushcut{\par\ifnum\shq>0 \nobreak\vskip\shq\baselineskip\gdef\shapequeue{}\global\shq=0 \fi}
+% a paragraph: line by line while a region is open
+\long\def\P#1{\par\xdef\pgdp{\the\prevdepth}{\parskip=0pt\noindent\par}\xdef\pgtot{\the\pagetotal}\xdef\pggoal{\the\pagegoal}% an empty paragraph makes TeX bring the page up to date;
+  % \pagetotal then includes the depth of the last line (\pgdp)
+  \ifnum\shq>0 \linedpar{#1}\else #1\par\fi}
+% --- a figure cut into the text ---
+% #1 number, #2 full lines before the region, #3 indent and #4 length of the cut lines, #5 x of the block from the left edge of the measure,
+% #6 label and image (a vertical list that starts at the baseline of the first cut line), #7 first baseline of the legend below that baseline,
+% #8 width of the legend, #9 legend. The number of cut lines follows from the depth of the legend.
+\long\def\cutfig#1#2#3#4#5#6#7#8#9{%
+  \expandafter\ifx\csname legbox@#1\endcsname\relax\expandafter\newbox\csname legbox@#1\endcsname\fi
+  \global\expandafter\setbox\csname legbox@#1\endcsname\vtop{\hsize=#8\relax#9}%
+  \dimen@=\dimexpr#7+\dp\csname legbox@#1\endcsname-3bp\relax\count@=\dimen@\divide\count@\baselineskip\advance\count@\tw@
+  \expandafter\gdef\csname fig@#1\endcsname{\moveright#5\vbox to\z@{#6\vss}\nointerlineskip
+    \moveright#5\vbox to\z@{\kern\dimexpr#7-\ht\csname legbox@#1\endcsname\relax\expandafter\box\csname legbox@#1\endcsname\vss}}%
+  \edef\cut@n{\the\count@}\typeout{CUTFIG #1: \cut@n\space lines}\addfull{#2}\addcut{\cut@n}{#3}{#4}{#1}}
+% legend: one or two lines centred, more lines justified with an indent as in the print
+\newcount\legn \newbox\legtmp
+\long\def\legend#1{\setbox\legtmp\vbox{\leftskip=0pt plus 1fil\rightskip=0pt plus -1fil\parfillskip=0pt plus 2fil\noindent #1\par\global\legn=\prevgraf}%
+  \ifdim\hsize<110bp \leftskip=0pt plus 1fil\rightskip=0pt plus 1fil\parfillskip=0pt\noindent #1\par   % narrow block: every line centred
+  \else\ifnum\legn<3 \leftskip=0pt plus 1fil\rightskip=0pt plus -1fil\parfillskip=0pt plus 2fil\noindent #1\par\else\noindent\hskip 8.7bp #1\par\fi\fi}
+% --- explanation of the plates: label, name of the species or "Ditto." centred under it, text in the column where the name ends ---
+% An entry is not divided between two pages (the print divides none); a page that does not fill takes more white at the headings of the plates.
+% An entry is set twice on trial, as TeX would set it and with \looseness=-1; where the second setting has one line less (an entry that
+% would run over by a short word, and whose spaces can take it), it is used.
+\newdimen\plnamew \newdimen\plhang \newbox\plbox \newcount\plna \newcount\plnb \newcount\pllast
+\def\pllabel#1{\hbox to 41.5bp{Fig.\kern0.3em #1.\kern0.26em—\hss}}
+\def\plsetname#1{\setbox\plbox\hbox{#1}\global\plnamew=\wd\plbox}                 % width of the second column: the name #1
+\def\plsethang{\global\plhang=\dimexpr 41.5bp+\plnamew+0.25em+1em\relax}         % further lines: one em to the right of the third column
+\long\def\plset#1{{\szIX\interlinepenalty=\@M
+  \setbox\plbox\vbox{\hbadness=\@M\hfuzz=\maxdimen #1\par\global\plna=\prevgraf}%
+  \setbox\plbox\vbox{\hbadness=\@M\hfuzz=\maxdimen\looseness=-1 #1\par\global\plnb=\prevgraf}%
+  \ifnum\plnb<\plna \looseness=-1 \fi #1\par\global\pllast=\prevgraf}}                     % \pllast: lines of the entry just set
+\long\def\plname#1#2#3{\plset{\noindent\hangindent=\plhang\hangafter=1 \pllabel{#1}#2 #3}}
+\long\def\plnamecol#1#2#3{\plset{\noindent\hangindent=\plhang\hangafter=1 \pllabel{#1}\hbox to\plnamew{#2\hss}\hskip0.25em\relax #3}}
+\long\def\plditto#1#2{\plset{\noindent\hangindent=\plhang\hangafter=1 \pllabel{#1}\hbox to\plnamew{\hss Ditto.\hss}\hskip0.25em\relax #2}}
+% a second "Ditto" (#3) centred under the words #2 of the entry above; the text #4 follows
+\long\def\pldd#1#2#3#4{{\szIX\setbox\plbox\hbox{#2}\dimen@=\wd\plbox
+  \plset{\noindent\hangindent=\dimexpr\plhang+\dimen@+0.33em\relax\hangafter=1 \pllabel{#1}\hbox to\plnamew{\hss Ditto.\hss}\hskip0.25em\relax\hbox to\dimen@{\hss #3\hss}\hskip0.33em\relax #4}}}
+% "Id." centred under the last sentence (#3) of the entry above, whose text before it is #2, when that entry is one line (print: pl. III
+% fig. 3, pl. IV fig. 4); #1 is the text of this entry before "Id.". Where the line above is set with thinner spaces, its last sentence
+% ends at the margin.
+\long\def\plid#1#2#3{\setbox0\hbox{#2 }\setbox2\hbox{#3}\setbox4\hbox{#1}\setbox6\hbox{Id.}%
+  \dimen@=\z@
+  \ifnum\pllast=1
+    \ifdim\dimexpr\plhang-1em+\wd0+\wd2\relax>\hsize \dimen@=\dimexpr\hsize-\plhang+1em-0.5\wd2-0.5\wd6-\wd4\relax
+    \else \dimen@=\dimexpr\wd0+0.5\wd2-0.5\wd6-\wd4\relax \fi
+  \fi
+  \ifdim\dimen@<1em #1 Id.\else\unhbox4\hskip\dimen@ Id.\fi}
+% --- footnotes: 8 Didot points, no rule, numbered by page, superior figures ---
+\skip\footins=11.5bp plus 8bp minus 2bp \def\footnoterule{}
+\def\fnsetup{\fol\szVIII\hsize=\textwidth\parindent=0pt\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil
+  \splittopskip=7.43bp\splitmaxdepth=3.19bp\floatingpenalty=20000\interlinepenalty=0\clubpenalty=0\widowpenalty=0\lineskiplimit=-\maxdimen\tolerance=1500\emergencystretch=1em}
+\def\fnindent{\noindent\hskip 9.5bp}
+\newcommand\fnote[1]{\stepcounter{footnote}\kern0.1em\supr{\thefootnote}%
+  \insert\footins{\fnsetup\interlinepenalty=10000 \noindent\vrule height7.43bp depth0pt width0pt\hskip9.5bp\supr{\thefootnote}\kern0.3em #1\vrule height0pt depth3.19bp width0pt\par}}
+\makeatother

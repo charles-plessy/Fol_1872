@@ -1,0 +1,22 @@
+# Corrections of the footnotes and two leftovers
+EDITS = [
+('E85', 'are almost cylindrical channels', 'are almost cylindrical canals'),
+('E85', 'The middle of the channel presents', 'The middle of the canal presents'),
+('fn2', 'I accept as a normal anatomical position that where the tail is on the extension of the body and directed backwards', 'I take as the normal anatomical position that in which the tail lies in the prolongation of the body and is directed backwards'),
+('fn2', 'the tail of the appendicular would have to be twisted 90 degrees', 'the tail of the Appendicularian would have to be twisted through 90 degrees'),
+('fn2', 'dorsal side of the cord', 'dorsal side of the chord'),
+('fn3', 'In Ascidians, the invagination', 'In the Ascidians, the invagination'),
+('fn3', 'by sinking, carries with it', 'in sinking in, carries with it'),
+('fn3', 'opened out beside the left branchial cleft. This common cavity therefore takes', 'opened beside the left gill slit. This common cavity thenceforth takes'),
+('fn3', 'the weld between', 'the fusion between'),
+('fn3', 'new gill slits open up', 'new gill slits open'),
+('fn3', 'the cloaca of Ascidians', 'the cloaca of the Ascidians'),
+('fn3', 'Figs. 1 and 2), and the cesspool will', 'fig. 1 and 2), and the cloaca will'),
+('fn3', 'This cesspool is', 'This cloaca is'),
+('fn3', 'that of the Doliolum', 'that of Doliolum'),
+('fn6', 'but differs in the complete', 'but differs from it in the complete'),
+('fn7', 'are lower than those', 'are smaller than those'),
+('fn8', 'differs sensibly', 'differs appreciably'),
+('fn8', 'whose front part was', 'whose anterior part was'),
+('fn8', 'when they are not fished with the greatest precautions', 'when they are not caught with the greatest care'),
+]
