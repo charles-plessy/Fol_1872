@@ -11,5 +11,7 @@ Vector drawings traced from the 600-dpi scans (Zenodo record 10.5281/zenodo.2491
 - `Fol_1872_brace_family.svg`, `Fol_1872_brace_tribe1.svg`, `Fol_1872_brace_tribe2.svg`:
   braces of the table of page 492.
 
+The texts in `../text/` link the ten figures before their legends.
+
 The scripts are in `scripts/figures/` and `scripts/letters/`. The SVG files of the plates
 are larger and are attached to the releases.

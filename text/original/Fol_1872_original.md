@@ -1,5 +1,5 @@
 <!-- H. Fol (1872), Études sur les Appendiculaires du détroit de Messine, Mém. Soc. phys. hist. nat. Genève 21(2): 445-499.
-     Text as printed, page by page and line by line; notes in README.md of this folder. Made by scripts/text/original_md.py. -->
+     Text as printed, page by page and line by line; see README.md. Made by scripts/text/original_md.py. -->
 
 <!-- page 445: (no running head) -->
 
@@ -242,12 +242,18 @@ chie a lieu comme chez les Ascidies. Les bourgeons latéraux
 de la seconde génération du Doliolum n’ont pas de cloaque
 du tout.
 
+![Fig. 1](../../figures/Fol_1872_fig1.svg)
+
 *Fig. 1.*
+
+![Fig. 2](../../figures/Fol_1872_fig2.svg)
 
 *Fig. 2.*
 
 Coupes longitudinales théoriques à travers le sac branchial de Clavellina. —
 Fig. 1. Coupe sagittale. — Fig. 2. Coupe transverse.
+
+![Fig. 3](../../figures/Fol_1872_fig3.svg)
 
 *Fig. 3.*
 
@@ -328,6 +334,8 @@ d’eau très‐vif, qui, entrant par la
 bouche, ressort par la cloaque. Ce
 courant, passant devant les masses
 
+![Fig. 4](../../figures/Fol_1872_fig4.svg)
+
 *Fig. 4.*
 
 Doliolum n. sp. Génération A. *prenant sa nourriture.*
@@ -407,6 +415,8 @@ membrane basilaire. La limite entre le pharynx et l’œsophage est diffi-
 cile à poser ; on peut admettre comme telle le point où commence le
 tapis ciliaire du tube digestif. Cette limite est tantôt circulaire, tantôt
 plus ou moins échancrée. Dès l’endroit où elle se couvre de cils, la pa-
+
+![Fig. 5](../../figures/Fol_1872_fig5.svg)
 
 *Fig. 5.*
 
@@ -594,6 +604,8 @@ nucléus, sans que cependant le parenchyme paraisse se grouper autour
 de ces nucléus, et se scinder en cellules distinctes (Pl. V, fig. 1, et
 Pl. VII, fig. 5, *t*). Les nucléus commencent à se multiplier ; mais en
 même temps l’organe devient si opaque, qu’on ne peut plus distinguer
+
+![Fig. 6](../../figures/Fol_1872_fig6.svg)
 
 *Fig. 6.*
 
@@ -898,11 +910,15 @@ filets, et chacun de ces derniers se
 termine par un petit renflement
 ovale ou en forme de bouteille (Pl. I,
 
+![Fig. 7](../../figures/Fol_1872_fig7.svg)
+
 *Fig. 7.*
 
 Oik. cophocerca, adulte, grossie 150 fois. Le
 ganglion principal avec ses nerfs et les organes
 des sens.
+
+![Fig. 8](../../figures/Fol_1872_fig8.svg)
 
 *Fig. 8.*
 
@@ -946,6 +962,8 @@ genbaur).
 
 La *Vex.* flabellum (J. Müller), décrite d’après des exemplaires à moitié
 morts et défigurés, est méconnaissable, ainsi que l’App. longicauda
+
+![Fig. 9](../../figures/Fol_1872_fig9.svg)
 
 *Fig. 9.*
 
@@ -1880,6 +1898,8 @@ est réniforme à sa maturité, et occupe le côté droit de la cavité génital
 Il est mûr quelques minutes avant l’ovaire, et évacue ses produits par
 une rupture dans les parois de la cavité génitale. Les œufs ne tardent
 pas à s’échapper de même, et l’individu meurt.
+
+![Fig. 10](../../figures/Fol_1872_fig10.svg)
 
 *Fig. 10.*
 

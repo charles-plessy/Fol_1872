@@ -17,13 +17,16 @@ The texts of `fr/` and of the translations use [Pandoc Markdown](https://pandoc.
 - `*italic*`, `**bold**`, `***bold italic***` (the keywords at the head of sections), `[small capitals]{.smallcaps}`
   (author names), `^superscript^`;
 - footnote calls `[^1]` in the text, and the footnotes `[^1]: …` at the end of the file;
+- the inset figures are links to their SVG files in `../figures/`, each in a paragraph of its own before its legend
+  (`![Fig. 4](../../figures/Fol_1872_fig4.svg)`); the scripts skip them;
 - characters as typed: no-break spaces (U+00A0) after “Fig.”, before `;` `:` `?` `!` in French and between a number and its
   unit; the hyphen of compound words U+2010; apostrophes U+2019;
 - `\` before the characters that Markdown would otherwise read as markup (`\*`).
 
 `scripts/text/mdtext.py` reads these files into paragraphs of styled runs for the typesetting scripts
 (`python3 scripts/text/mdtext.py check text/en/Fol_1872_EN.md`). Pandoc converts them to other formats, for instance
-`pandoc -f markdown-smart text/en/Fol_1872_EN.md -o Fol_1872_EN.docx`.
+`pandoc -f markdown-smart --resource-path=text/en text/en/Fol_1872_EN.md -o Fol_1872_EN.docx` (Pandoc converts
+the SVG figures to PNG for Word only if `rsvg-convert` is installed).
 
 ## Adding a translation
 

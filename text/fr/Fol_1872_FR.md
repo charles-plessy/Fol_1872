@@ -99,11 +99,17 @@ Elles entrainent avec elles l’anus, qui se trouve sur la ligne médiane entre 
 Le percement de cette branchie a lieu comme chez les Ascidies.
 Les bourgeons latéraux de la seconde génération du *Doliolum* n’ont pas de cloaque du tout.
 
+![Fig. 1](../../figures/Fol_1872_fig1.svg)
+
+![Fig. 2](../../figures/Fol_1872_fig2.svg)
+
 Coupes longitudinales théoriques à travers le sac branchial de *Clavelina*.
 — Fig. 1.
 Coupe sagittale.
 — Fig. 2.
 Coupe transverse.
+
+![Fig. 3](../../figures/Fol_1872_fig3.svg)
 
 Fig. 3.
 Coupe transversale, théorique, à travers le sac branchial d’une jeune Ascidie (*Phallusia intestinalis* âgée d’un mois environ).
@@ -138,6 +144,8 @@ Ce tamisage est si complet, qu’on voit l’eau entrer par la bouche, chargée 
 Les mucosités sont indigestes, car on voit la corde conserver sa forme à peu près intacte à travers le canal intestinal, tandis que les corpuscules qu’elle renferme sont digérés.
 Malgré la grande diversité de leurs formes, tous les Tuniciers présentent un phénomène identique dans ses traits généraux.
 
+![Fig. 4](../../figures/Fol_1872_fig4.svg)
+
 Fig. 4. *Doliolum* n. sp.
 Génération A. prenant sa nourriture.
 Grossi dix fois.
@@ -150,6 +158,8 @@ Ces bandes vibratiles se composent presque toujours d’une seule rangée de cel
 Les franges, au lieu de s’enrouler en corde, sont transportées telles quelles dans le tube digestif, dont les cils les maintiennent en rotation continue.
 Il est à remarquer que ce phénomène de préhension de la nourriture est plus complet et plus actif lorsque l’eau entre par la bouche et ressort par les branchies, mais qu’il ne cesse pas complétement lorsque la direction du courant est inverse.
 Si l’on observe un Tunicier pendant quelques heures, on s’aperçoit que la sécrétion de l’endostyle est intermittente ; il faut à l’animal plus de temps pour digérer le contenu de son estomac qu’il ne lui en faut pour le remplir.
+
+![Fig. 5](../../figures/Fol_1872_fig5.svg)
 
 Fig. 5. *Oikopleura spissa*, prenant sa nourriture, grossie 150 fois.
 
@@ -234,6 +244,8 @@ Leurs bords sont dentelés et s’attachent à la paroi par de minces fils.
 Ils grossissent rapidement, et permettent de distinguer un ovaire (*o*) et un testicule (*t*), tantôt pairs et composés chacun de deux parties symétriques et distinctes, tantôt impairs ; quelquefois l’ovaire est impair, et le testicule pair.
 L’ovaire jeune est opaque et son parenchyme se compose de petits globules (Pl. I, fig. 1, et Pl. III, fig. 2 et 7, *o*) ; ces globules paraissent se réunir par petits groupes, et chaque groupe s’entourer d’une membrane (Pl. VII, fig. 6, *o*).
 Plus tard les globules disparaissent, et de chacun de ces groupes est résulté un œuf avec son nucléus (Pl. VI, fig. 5).
+
+![Fig. 6](../../figures/Fol_1872_fig6.svg)
 
 Fig. 6. *Oikopleura rufescens*.
 Exemplaire jeune ; une portion des organes génitaux.
@@ -361,8 +373,12 @@ Deux autres amas épithéliaux de même espèce se trouvent immédiatement en ar
 Un autre petit filet, également pair, vient se terminer dans les tissus du bord antérieur de la bouche (*n′′*).
 Enfin, un petit filet, impair et unique, part du voisinage de la vésicule auditive et se dirige vers le dos et en arrière pour aboutir à l’épiderme (*n′*).
 
+![Fig. 7](../../figures/Fol_1872_fig7.svg)
+
 Fig. 7. *Oikopleura cophocerca*, adulte, grossie 150 fois.
 Le ganglion principal avec ses nerfs et les organes des sens.
+
+![Fig. 8](../../figures/Fol_1872_fig8.svg)
 
 Fig. 8. *Oikopleura cophocerca*, adulte.
 Les nervules de la queue et leur terminaison dans les muscles.
@@ -380,6 +396,8 @@ Quelquefois ils se divisent en deux au moment de pénétrer dans le muscle.
 D’autres fois on les voit se courber à angle droit, et l’on peut les suivre, s’étendant sur un parcours plus ou moins long d’avant en arrière et parallèlement aux fibres, à la face interne du muscle.
 De place en place ils présentent de petits renflements ou granules (Pl. III, fig. 3, *ν*).
 Le dernier rameau vient se terminer dans l’épiderme de l’extrémité postérieure de la queue.
+
+![Fig. 9](../../figures/Fol_1872_fig9.svg)
 
 Fig. 9. *Oikopleura dioica*.
 La terminaison des nerfs dans les muscles.
@@ -920,6 +938,8 @@ Cet amas protoplasmique porte une série de soies raides et aplaties, disposées
 Ce sont les soies du milieu qui sont les plus longues.
 On peut considérer cet organe terminal comme une portion plus fortement développée du cordon de cellules ciliaires qui occupent le pourtour de la queue.
 Ce cordon appartient évidemment à la même catégorie que celui qui entoure la bouche, et tous deux sont évidemment des organes du toucher.
+
+![Fig. 10](../../figures/Fol_1872_fig10.svg)
 
 Fig. 10.
 

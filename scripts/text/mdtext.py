@@ -7,7 +7,9 @@ Markdown conventions (Pandoc Markdown, read with the extensions of READ below):
 - one sentence per line; paragraphs separated by a blank line;
 - *italic*, **bold**, ***bold italic***, [small capitals]{.smallcaps}, ^superscript^, ~subscript~, [underlined]{.underline};
 - footnote calls [^n] and footnotes [^n]: at the end of the file;
-- the title of the memoir is a level-1 heading.
+- the title of the memoir is a level-1 heading;
+- figures are links to the SVG files of figures/, each in a paragraph of its own (`![Fig. 4](../../figures/Fol_1872_fig4.svg)`);
+  the reader skips them.
 
     python3 mdtext.py check file.md        parse and print the number of paragraphs and footnotes
 """
@@ -106,6 +108,7 @@ def _inl(xs, fl, out, notes):
         elif t == 'Span':
             cls = c[0][1]
             _inl(c[1], dict(fl, sc=fl['sc'] or 'smallcaps' in cls, u=fl['u'] or 'underline' in cls), out, notes)
+        elif t == 'Image': pass                                        # figures are illustrations, not text
         elif t == 'Code': out.append(dict(t=c[1], **fl))
         elif t == 'Link': _inl(c[1], fl, out, notes)
         elif t == 'Quoted': q = '“”' if c[0]['t'] == 'DoubleQuote' else '‘’'; out.append(dict(t=q[0], **fl)); _inl(c[1], fl, out, notes); out.append(dict(t=q[1], **fl))
@@ -118,6 +121,8 @@ def _inl(xs, fl, out, notes):
 def _block(b, notes, lenient=False):
     """A block as a list of paragraphs. Paragraphs carry kind: 'par', 'head' (with level) or 'item' (an item of a bullet list)."""
     fl0 = {k: False for k in FLAGS}
+    if b['t'] == 'Figure' or (b['t'] in ('Para', 'Plain') and b['c'] and all(x['t'] in ('Image', 'Space', 'SoftBreak') for x in b['c'])):
+        return []                                                      # a paragraph that holds only images: not text
     if b['t'] in ('Para', 'Plain'):
         out = []; _inl(b['c'], fl0, out, notes); return [dict(style=None, kind='par', runs=merge(out))]
     if b['t'] == 'Header':

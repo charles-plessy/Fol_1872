@@ -12,6 +12,7 @@ It was made on 9 December 2026 by `scripts/text/original_md.py` from the text la
   A paragraph that runs over a page break is divided there.
   Centred lines (title, headings) and the lines with leaders (explanation of the plates, list of the letters) are paragraphs of their own; the key of the family on page 492 is divided into its blocks.
 - Within a page, the order is that of the text layer: body, footnotes, then the number and the legend of each figure.
+  Each figure number is preceded by a link to the drawing (`![Fig. 4](../../figures/Fol_1872_fig4.svg)`), which is not part of the text layer.
 - Styles are those of the print: *italic*, **bold** (slab serif of the headings of genera), ***bold italic*** (the wide heavy italic of the keywords), [small capitals]{.smallcaps} and ^superior^ letters and figures.
   Greek letters and other signs are written as characters.
 - The letters engraved in the figures and on the plates are not included; they are in the text layer of the scanned PDF file.

@@ -9,7 +9,8 @@ Output conventions (see text/original/README.md):
 - each page starts with a comment giving its number and its running head; the signature line is a comment too;
 - each printed line is one line of the file; a line indented relative to the line above starts a paragraph; a paragraph that runs
   over a page break is split there; centred lines, lines with leaders and rows of the key of p. 492 are paragraphs of their own;
-- order within a page: body, footnotes, then for each figure its number and legend (the order of the text layer);
+- order within a page: body, footnotes, then for each figure its drawing (a link to the SVG file in figures/), its number and
+  its legend (the order of the text layer);
 - styles: *italic*, **bold**, ***bold italic***, [small capitals]{.smallcaps}, ^superior^; Greek letters and other signs as text.
 """
 import pickle, re, sys
@@ -88,6 +89,9 @@ def page_md(P):
                 if key: new = not pkey or abs(x0 - prev['words'][0]['x0']) > 25
                 else: new = prev is None or own or pkey or 25 < x0 - prev['words'][0]['x0'] < 120 or prev.get('_own')
             l['_own'] = own
+            if kind == 'fig' and l['role'] == 'fignum':                    # the drawing, before its number
+                m = re.search(r'(\d+)', t)
+                if m: paras.append(['![Fig. %s](../../figures/Fol_1872_fig%s.svg)' % (m.group(1), m.group(1))])
             if new: paras.append([])
             paras[-1].append(line_md(l)); prev = l
         out += ['\n'.join(p) for p in paras]

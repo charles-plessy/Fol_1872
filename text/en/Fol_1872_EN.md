@@ -94,11 +94,17 @@ This action determines a rapid current of water through the gill slits, and, con
 The direction of the current depends on the will of the animal; most often the water enters through the mouth and exits through the gills, but the reverse direction is also frequently seen to prevail for more than a quarter of an hour, or the two directions to alternate at short intervals.
 The two slits always act together and one never sees the water enter by one slit and leave by the other.
 
+![Fig. 1](../../figures/Fol_1872_fig1.svg)
+
+![Fig. 2](../../figures/Fol_1872_fig2.svg)
+
 Theoretical longitudinal sections through the branchial sac of *Clavelina*.
 — Fig. 1.
 Sagittal section.
 — Fig. 2.
 Transverse section.
+
+![Fig. 3](../../figures/Fol_1872_fig3.svg)
 
 Fig. 3.
 Theoretical transverse section through the branchial sac of a young Ascidian (*Phallusia intestinalis* about one month old).
@@ -133,6 +139,8 @@ This sifting is so complete that we see the water entering through the mouth, lo
 The mucus is indigestible, for the cord is seen to retain its shape almost intact through the intestinal canal, while the corpuscles it contains are digested.
 Despite the great diversity of their forms, all the Tunicates present an identical phenomenon in its general features.
 
+![Fig. 4](../../figures/Fol_1872_fig4.svg)
+
 Fig. 4. *Doliolum* n. sp.
 Generation A. taking its food.
 Magnified ten times.
@@ -145,6 +153,8 @@ These vibratile bands almost always consist of a single row of cells.
 The fringes, instead of rolling up into a cord, are carried as they are into the digestive tube, whose cilia keep them in continuous rotation.
 It should be noted that this phenomenon of prehension of food is more complete and more active when the water enters through the mouth and exits through the gills, but that it does not cease completely when the direction of the current is reversed.
 If we observe a Tunicate for a few hours, we see that the secretion of the endostyle is intermittent; it takes the animal longer to digest the contents of its stomach than it takes to fill it.
+
+![Fig. 5](../../figures/Fol_1872_fig5.svg)
 
 Fig. 5. *Oikopleura spissa*, taking its food, magnified 150 times.
 
@@ -229,6 +239,8 @@ Their edges are serrated and are attached to the wall by thin threads.
 They grow rapidly, and make it possible to distinguish an ovary (*o*) and a testicle (*t*) sometimes paired and each composed of two symmetrical and distinct parts, sometimes unpaired; sometimes the ovary is unpaired, and the testicle paired.
 The young ovary is opaque and its parenchyma consists of small globules (Pl. I, fig. 1, and Pl. III, figs. 2 and 7, *o*); these globules appear to unite in small groups, and each group is surrounded by a membrane (Pl. VII, fig. 6, *o*).
 Later the globules disappear, and from each of these groups has resulted an egg with its nucleus (Pl. VI, fig. 5).
+
+![Fig. 6](../../figures/Fol_1872_fig6.svg)
 
 Fig. 6. *Oikopleura rufescens*.
 Young individual; a portion of the genital organs.
@@ -356,8 +368,12 @@ Two other epithelial clusters of the same kind are found immediately behind and 
 Another small filament, also paired, ends in the tissues of the anterior border of the mouth (*n′′*).
 Finally, a small filament, unpaired and single, arises from the vicinity of the auditory vesicle and runs dorsally and backwards to end in the epidermis (*n′*).
 
+![Fig. 7](../../figures/Fol_1872_fig7.svg)
+
 Fig. 7. *Oikopleura cophocerca*, adult, magnified 150 times.
 The main ganglion with its nerves and sense organs.
+
+![Fig. 8](../../figures/Fol_1872_fig8.svg)
 
 Fig. 8. *Oikopleura cophocerca*, adult.
 The nervules of the tail and their termination in the muscles.
@@ -375,6 +391,8 @@ Sometimes they split in two when entering the muscle.
 At other times we see them bend at a right angle, and we can follow them, extending over a more or less long course from front to back and parallel to the fibres, on the inner face of the muscle.
 From place to place they present small swellings or granules (Pl. III, fig. 3, *ν*).
 The last branch ends in the epidermis of the posterior end of the tail.
+
+![Fig. 9](../../figures/Fol_1872_fig9.svg)
 
 Fig. 9. *Oikopleura dioica*.
 The termination of the nerves in the muscles.
@@ -919,6 +937,8 @@ This protoplasmic cluster bears a series of stiff, flattened bristles arranged i
 The middle bristles are the longest.
 We can consider this terminal organ as a more strongly developed portion of the cord of ciliated cells which occupy the circumference of the tail.
 This cord evidently belongs to the same category as that which surrounds the mouth, and both are evidently organs of touch.
+
+![Fig. 10](../../figures/Fol_1872_fig10.svg)
 
 Fig. 10.
 
