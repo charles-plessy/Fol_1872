@@ -69,7 +69,7 @@ def name_styles(key, cs):
     NAME_LOG.append((key, runs, pn, out))
     return out
 # ----------------------------------------------------------------------------------------------------------- inline conversion
-FOLMISS = set('′°½*åμµ')                                          # not in Fol 1872 Regular: set in Old Standard
+FOLMISS = set('′°½*åμµ')                                          # not in OikoFol Regular: set in Old Standard
 def esc(c):
     return {'\\': r'\textbackslash{}', '{': r'\{', '}': r'\}', '$': r'\$', '&': r'\&', '#': r'\#', '%': r'\%', '_': r'\_', '^': r'\^{}', '~': r'\~{}'}.get(c, c)
 def resolve(key, cs, ctx):

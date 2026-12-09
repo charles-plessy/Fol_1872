@@ -6,7 +6,7 @@ Genève*, tome XXI, 2ᵉ partie (1872), pp. 445–499, plates I–XI:
 
 - a corrected transcription of the French text;
 - an English translation;
-- PDF files of both, set in *Fol 1872 Regular*, a typeface drawn from the print, with the
+- PDF files of both, set in *OikoFol Regular*, a typeface drawn from the print, with the
   figures and plates traced as vector drawings.
 
 Work in progress.
@@ -18,7 +18,7 @@ Work in progress.
 | `Fol_1872_FR.rtf` | French text: the OCR layer of the scans, copied and corrected, with head notes on provenance and corrections (2022). |
 | `Fol_1872_FR.docx` | The same text in Word format, with footnotes. |
 | `Fol_1872_EN.docx` | English translation. |
-| `font/` | *Fol 1872 Regular*. |
+| `font/` | *OikoFol Regular* (CC0), the typeface of the print. |
 | `figures/` | Inset figures, ornaments, braces and rule as SVG. |
 | `scripts/` | The scripts that build the PDF files, the font, the figures and the plates. |
 | `docs/` | Notes on the method and on decisions. |

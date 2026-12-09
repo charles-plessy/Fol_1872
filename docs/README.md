@@ -1,8 +1,12 @@
 # Notes on the edition
 
+The font was called *Fol 1872 Regular* until version 1.001; it was renamed *OikoFol Regular* in version 1.1
+(9 December 2026), because Fol wrote the text but did not design the type. The notes in this folder that
+predate the rename keep the old name.
+
 | File | Content |
 |---|---|
-| `typeset_fr.md` | The French re-typeset: pages 445–499 set line for line in Fol 1872 Regular. |
+| `typeset_fr.md` | The French re-typeset: pages 445–499 set line for line in OikoFol Regular. |
 | `typeset_en.md` | The English typeset edition. |
 | `vector_figures_plates.md` | Vector figures and plates in the PDF files. |
 | `plates.md` | Tracing of the plates, stain test, reference letters. |
@@ -72,7 +76,7 @@ replaced by `scripts/`.
 
 - Version stamp ("Version 1.0") for the English edition: on release.
 - Licence of the font (`font/README.md`, "Left open").
-- Release of the corrected font (one character per glyph, 203 glyphs) as Fol 1872 Regular,
+- Release of the corrected font (one character per glyph, 203 glyphs) as OikoFol Regular,
   with updated notes, TrueType file and specimen.
 - Copying of words divided at line ends: look again if viewers change, or for another PDF
   mechanism that keeps both search and copying; test also in Preview and Acrobat.

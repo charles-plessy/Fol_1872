@@ -1,6 +1,6 @@
 """Write the pages as a XeLaTeX file: every segment of every line is a box of the measured width at the measured place; the spaces
 between its words stretch equally. Figures are placed as images, rules as rules."""
-FOLFONT = '/home/claude/font_sel/'   # Fol 1872 Regular with one Unicode value per glyph (font_sel/fixfont.py)
+FOLFONT = '/home/claude/font_sel/'   # OikoFol Regular with one Unicode value per glyph (font_sel/fixfont.py)
 import sys, pickle, subprocess, collections, numpy as np
 sys.path.insert(0, '/home/claude/font'); sys.path.insert(0, '/home/claude/repro'); import ink, lay
 import layout as layout_mod, re, standins, fmetrics
@@ -103,11 +103,11 @@ def build(layout, pages=None, out='repro'):
     pre = r'''\documentclass{article}
 \usepackage{fontspec,graphicx}
 \usepackage[setpagesize=false,hidelinks,pdfencoding=auto]{hyperref}
-\hypersetup{pdftitle={Études sur les Appendiculaires du détroit de Messine},pdfauthor={Hermann Fol},pdfsubject={Pages 445–499 of tome XXI, 2me partie. Text set again with the font Fol 1872 Regular 1.0, line for line; inset figures from the scans; plates not included.},pdfcreator={XeLaTeX},pdfproducer={xdvipdfmx}}
+\hypersetup{pdftitle={Études sur les Appendiculaires du détroit de Messine},pdfauthor={Hermann Fol},pdfsubject={Pages 445–499 of tome XXI, 2me partie. Text set again with the font OikoFol Regular 1.1, line for line; inset figures from the scans; plates not included.},pdfcreator={XeLaTeX},pdfproducer={xdvipdfmx}}
 \usepackage[paperwidth=667.2bp,paperheight=829.92bp,margin=0bp,nohead,nofoot]{geometry}
-\newfontfamily\fol[Path=''' + FOLFONT + r''',Extension=.otf,Ligatures={Common}]{Fol1872-Regular}
-\newfontfamily\folsc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=SmallCaps]{Fol1872-Regular}
-\newfontfamily\folcc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=UppercaseSmallCaps]{Fol1872-Regular}
+\newfontfamily\fol[Path=''' + FOLFONT + r''',Extension=.otf,Ligatures={Common}]{OikoFol-Regular}
+\newfontfamily\folsc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=SmallCaps]{OikoFol-Regular}
+\newfontfamily\folcc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=UppercaseSmallCaps]{OikoFol-Regular}
 ''' + ''.join(r'\newfontfamily\%s[Path=%s,Extension=%s,Scale=%.4f%s]{%s}' % (name, standins.STYLE[k]['path'], standins.STYLE[k]['ext'], standins.scale(k), (',FakeStretch=%.3f' % standins.stretch(k)) if standins.stretch(k) != 1 else '', standins.STYLE[k]['file']) + '\n' for name, k in (('fit', 'i'), ('fbi', 'B'), ('fbf', 'b'), ('frm', 'x'), ('fgr', 'g'))) + r'''\XeTeXgenerateactualtext=0 % no ActualText: it breaks the drawing of text selections in Poppler (Evince); the font maps each glyph to one character instead
 \pagestyle{empty}\parindent=0pt\topskip=0pt\parskip=0pt\unitlength=1bp\frenchspacing\lineskiplimit=-\maxdimen
 \newcommand\fs[1]{\fol\fontsize{#1bp}{#1bp}\selectfont}

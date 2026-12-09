@@ -1,4 +1,4 @@
-"""fixfont.py in.otf out.otf: Fol 1872 Regular with one Unicode value per glyph, so that a PDF can map every glyph back to its
+"""fixfont.py in.otf out.otf: OikoFol Regular (formerly Fol 1872 Regular) with one Unicode value per glyph, so that a PDF can map every glyph back to its
 character without ActualText (ActualText spans break the drawing of text selections in Poppler-based viewers such as Evince):
 - glyphs that served several characters are copied: one glyph per character (hyphen U+002D/00AD/2010/2011, en dash / minus,
   straight / curly quotes);

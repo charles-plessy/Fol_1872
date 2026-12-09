@@ -9,13 +9,13 @@ intermediate files that they write themselves; these intermediate files are not 
 Needed: Python 3 with NumPy, SciPy, OpenCV, Pillow, lxml, fontTools, pikepdf and PyMuPDF;
 XeLaTeX (TeX Live) with fontspec, polyglossia, eso-pic and hyperref; Poppler utilities;
 rsvg-convert; Tesseract 5 for the OCR comparison; Node.js and pdf.js for the tests of text
-extraction. Fonts other than Fol 1872 Regular (all under the SIL Open Font License 1.1): Old
+extraction. Fonts other than OikoFol Regular (all under the SIL Open Font License 1.1): Old
 Standard, Playfair Display, Besley, GFS Porson, GFS Didot.
 
 | Folder | Working directory | Content |
 |---|---|---|
 | `ocr_layer/` | `pilot/`, `batch/`, `batch2/`, `fig/`, `plates/`, `final/` | Text layer of the scanned PDF file `Fol_1872_FR_OCR.pdf`. |
-| `font/` | `font/`, `font_sel/` | Fol 1872 Regular (see `font/README.md` at the top of the repository). |
+| `font/` | `font/`, `font_sel/` | OikoFol Regular, called Fol 1872 Regular in the scripts that built it (see `font/README.md` at the top of the repository). |
 | `typeset_fr/` | `repro/` | French re-typeset, line for line; `run_all.sh` gives the order. |
 | `text_en/` | `en/work/` | Corrections of the English translation; Word documents. |
 | `typeset_en/` | `en/tex/` | English typesetting. |

@@ -12,10 +12,10 @@ PREAMBLE = r'''\documentclass[twoside]{article}
 \usepackage{polyglossia}\setdefaultlanguage[variant=british]{english}
 \usepackage{perpage}
 \usepackage[setpagesize=false,hidelinks,pdfencoding=auto]{hyperref}
-\hypersetup{pdftitle={Studies on the Appendicularians of the Strait of Messina},pdfauthor={Hermann Fol},pdfsubject={English translation of: Études sur les Appendiculaires du détroit de Messine. Mémoires de la Société de physique et d'histoire naturelle de Genève, 1872, tome XXI, 2me partie, pp. 445–499. Set with the font Fol 1872 Regular 1.0 in the manner of the original; inset figures from the scans; plates not included.},pdfcreator={XeLaTeX},pdfproducer={xdvipdfmx}}
-\newfontfamily\fol[Path=''' + FOLFONT + r''',Extension=.otf,Ligatures={Common}]{Fol1872-Regular}
-\newfontfamily\folsc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=SmallCaps]{Fol1872-Regular}
-\newfontfamily\folcc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=UppercaseSmallCaps]{Fol1872-Regular}
+\hypersetup{pdftitle={Studies on the Appendicularians of the Strait of Messina},pdfauthor={Hermann Fol},pdfsubject={English translation of: Études sur les Appendiculaires du détroit de Messine. Mémoires de la Société de physique et d'histoire naturelle de Genève, 1872, tome XXI, 2me partie, pp. 445–499. Set with the font OikoFol Regular 1.1 in the manner of the original; inset figures from the scans; plates not included.},pdfcreator={XeLaTeX},pdfproducer={xdvipdfmx}}
+\newfontfamily\fol[Path=''' + FOLFONT + r''',Extension=.otf,Ligatures={Common}]{OikoFol-Regular}
+\newfontfamily\folsc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=SmallCaps]{OikoFol-Regular}
+\newfontfamily\folcc[Path=''' + FOLFONT + r''',Extension=.otf,Letters=UppercaseSmallCaps]{OikoFol-Regular}
 ''' + '\n'.join(_fam(c, s) for c, s in ((r'\fit', 'i'), (r'\fbi', 'B'), (r'\fbf', 'b'), (r'\frm', 'x'), (r'\fgr', 'g'))) + r'''
 \XeTeXgenerateactualtext=0 % no ActualText: it breaks the drawing of text selections in Poppler (Evince); the font maps each glyph to one character instead
 \input{macros.tex}
@@ -24,7 +24,7 @@ PREAMBLE = r'''\documentclass[twoside]{article}
 \fol\szXII\pagestyle{fol}
 \hyphenation{Oiko-pleura Fri-til-laria Ko-wa-lew-skia Ap-pen-di-cu-laria Ap-pen-di-cu-la-rian Ap-pen-di-cu-la-rians co-pho-cerca fusi-for-mis ru-fes-cens me-ga-chile ha-plo-stoma ur-ti-cans Do-lio-lum Pyro-soma Phal-lu-sia Cla-ve-lina Ge-gen-baur Ko-wa-lew-sky Tuni-cate Tuni-cates As-ci-dian As-ci-dians endo-style endo-derm ecto-derm oeso-pha-gus} % after the language is set: exceptions belong to the current language
 '''
-# ---- title page: the display lines of the print, in capitals of Fol 1872 at the heights of the print and with its proportions (wide and
+# ---- title page: the display lines of the print, in capitals of OikoFol at the heights of the print and with its proportions (wide and
 # condensed faces are imitated by horizontal scaling, as in the French re-typeset). Baselines in bp below the top of the text area.
 def _w(t, size): return standins.run_width(t, 'r') * size
 _f0 = 100.86 / _w('ÉTUDES', 16.372)                                              # wide face of the first line
